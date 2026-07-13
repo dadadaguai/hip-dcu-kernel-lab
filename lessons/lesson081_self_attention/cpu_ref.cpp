@@ -1,4 +1,5 @@
-// TODO: 实现 CPU 参考版本
-void your_kernel_cpu(...) {
-    // CPU 端实现
+#include <vector>
+void self_attention_cpu(const float* x, float* y, int n) {
+    // TODO: 实现 Self Attention CPU 版本
+    // 完整自注意力
 }

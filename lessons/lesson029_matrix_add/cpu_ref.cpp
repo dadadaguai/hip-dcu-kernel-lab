@@ -1,4 +1,3 @@
-// TODO: 实现 CPU 参考版本
-void your_kernel_cpu(...) {
-    // CPU 端实现
+void matrix_add_cpu(const float* a, const float* b, float* c, int rows, int cols) {
+    for (int i = 0; i < rows * cols; i++) c[i] = a[i] + b[i];
 }

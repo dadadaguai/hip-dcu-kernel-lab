@@ -1,25 +1,44 @@
 #include <iostream>
+#include <vector>
+#include <cmath>
+#include <cstdlib>
+#include <hip/hip_runtime.h>
 
-// TODO: 包含必要的头文件
-// #include "common.h"
-// #include "check.h"
-// #include "timer.h"
+#define HIP_CHECK(call) do { \
+    hipError_t err = call; \
+    if (err != hipSuccess) { \
+        fprintf(stderr, "[HIP ERROR] %s:%d: %s\n", __FILE__, __LINE__, hipGetErrorString(err)); \
+        exit(EXIT_FAILURE); \
+    } \
+} while(0)
 
-// TODO: 声明 GPU 和 CPU 函数
-// void your_kernel_gpu(...);
-// void your_kernel_cpu(...);
+
+int argmin_cpu(const float* x, int n);
+void argmin_gpu(const float* d_x, int* d_result, int n);
 
 int main() {
-    std::cout << "=== Lesson XXX: [算子名称] ===\n\n";
+    std::cout << "=== Lesson 045: ArgMin ===\n\n";
+    const int N = 1 << 20;
+    std::vector<float> h_x(N);
+    for (int i = 0; i < N; i++) h_x[i] = (float)(rand() % 2000 - 1000) / 100.0f;
 
-    // TODO: 实现主流程
-    // 1. 生成测试数据
-    // 2. CPU 基准测试
-    // 3. GPU 内存分配与数据传输
-    // 4. 启动 Kernel
-    // 5. 结果回传与比较
-    // 6. 输出 PASS/FAIL
+    int cpu_result = argmin_cpu(h_x.data(), N);
 
-    std::cout << "\n=== Done ===" << std::endl;
-    return 0;
+    float *d_x; int *d_result;
+    HIP_CHECK(hipMalloc(&d_x, N * sizeof(float)));
+    HIP_CHECK(hipMalloc(&d_result, sizeof(int)));
+    HIP_CHECK(hipMemcpy(d_x, h_x.data(), N * sizeof(float), hipMemcpyHostToDevice));
+
+    argmin_gpu(d_x, d_result, N);
+    HIP_CHECK(hipDeviceSynchronize());
+
+    int gpu_result;
+    HIP_CHECK(hipMemcpy(&gpu_result, d_result, sizeof(int), hipMemcpyDeviceToHost));
+    HIP_CHECK(hipFree(d_x)); HIP_CHECK(hipFree(d_result));
+
+    bool pass = (cpu_result == gpu_result);
+    std::cout << "CPU argmin: " << cpu_result << " (val=" << h_x[cpu_result] << ")\n";
+    std::cout << "GPU argmin: " << gpu_result << " (val=" << h_x[gpu_result] << ")\n";
+    std::cout << "\n=== " << (pass ? "PASS" : "FAIL") << " ===" << std::endl;
+    return pass ? 0 : 1;
 }

@@ -1,4 +1,5 @@
-// TODO: 实现 CPU 参考版本
-void your_kernel_cpu(...) {
-    // CPU 端实现
+#include <vector>
+void attention_score_cpu(const float* x, float* y, int n) {
+    // TODO: 实现 Attention Score CPU 版本
+    // 计算 Q * K^T
 }

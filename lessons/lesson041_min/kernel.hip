@@ -1,11 +1,10 @@
 #include <hip/hip_runtime.h>
 
-// TODO: 实现你的 HIP Kernel
-__global__ void your_kernel(...) {
-    // Kernel 实现
+// TODO: 实现 min reduction kernel
+__global__ void min_kernel(const float* x, float* result, int n) {
+    // 类似 max，取最小值
 }
 
-// TODO: 实现 Host 端调用函数
-void your_kernel_gpu(...) {
-    // 配置 grid/block 大小并启动 Kernel
+void min_gpu(const float* d_x, float* d_result, int n) {
+    // 初始化 result 为 FLT_MAX
 }

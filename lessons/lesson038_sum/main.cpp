@@ -1,25 +1,45 @@
 #include <iostream>
+#include <vector>
+#include <cmath>
+#include <cstdlib>
+#include <hip/hip_runtime.h>
 
-// TODO: 包含必要的头文件
-// #include "common.h"
-// #include "check.h"
-// #include "timer.h"
+#define HIP_CHECK(call) do { \
+    hipError_t err = call; \
+    if (err != hipSuccess) { \
+        fprintf(stderr, "[HIP ERROR] %s:%d: %s\n", __FILE__, __LINE__, hipGetErrorString(err)); \
+        exit(EXIT_FAILURE); \
+    } \
+} while(0)
 
-// TODO: 声明 GPU 和 CPU 函数
-// void your_kernel_gpu(...);
-// void your_kernel_cpu(...);
+{cpu_decl}
+{gpu_decl}
 
 int main() {
-    std::cout << "=== Lesson XXX: [算子名称] ===\n\n";
+    std::cout << "=== Lesson 038: Sum ===\n\n";
+    const int N = 1 << 20;
+    std::vector<float> h_x(N);
+    for (int i = 0; i < N; i++) h_x[i] = (float)(rand() % 2000 - 1000) / 100.0f;
 
-    // TODO: 实现主流程
-    // 1. 生成测试数据
-    // 2. CPU 基准测试
-    // 3. GPU 内存分配与数据传输
-    // 4. 启动 Kernel
-    // 5. 结果回传与比较
-    // 6. 输出 PASS/FAIL
+    float cpu_result = sum_cpu(h_x.data(), N);
 
-    std::cout << "\n=== Done ===" << std::endl;
-    return 0;
+    float *d_x, *d_result;
+    HIP_CHECK(hipMalloc(&d_x, N * sizeof(float)));
+    HIP_CHECK(hipMalloc(&d_result, sizeof(float)));
+    HIP_CHECK(hipMemcpy(d_x, h_x.data(), N * sizeof(float), hipMemcpyHostToDevice));
+
+    sum_gpu(d_x, d_result, N);
+    HIP_CHECK(hipDeviceSynchronize());
+
+    float gpu_result;
+    HIP_CHECK(hipMemcpy(&gpu_result, d_result, sizeof(float), hipMemcpyDeviceToHost));
+    HIP_CHECK(hipFree(d_x)); HIP_CHECK(hipFree(d_result));
+
+    float diff = std::abs(cpu_result - gpu_result);
+    bool pass = diff < 1.0f;
+    std::cout << "CPU result: " << cpu_result << "\n";
+    std::cout << "GPU result: " << gpu_result << "\n";
+    std::cout << "Diff: " << diff << "\n";
+    std::cout << "\n=== " << (pass ? "PASS" : "FAIL") << " ===" << std::endl;
+    return pass ? 0 : 1;
 }

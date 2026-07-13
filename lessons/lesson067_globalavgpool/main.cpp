@@ -1,24 +1,29 @@
 #include <iostream>
+#include <vector>
+#include <cmath>
+#include <cstdlib>
+#include <hip/hip_runtime.h>
 
-// TODO: 包含必要的头文件
-// #include "common.h"
-// #include "check.h"
-// #include "timer.h"
+#define HIP_CHECK(call) do { \
+    hipError_t err = call; \
+    if (err != hipSuccess) { \
+        fprintf(stderr, "[HIP ERROR] %s:%d: %s\n", __FILE__, __LINE__, hipGetErrorString(err)); \
+        exit(EXIT_FAILURE); \
+    } \
+} while(0)
 
-// TODO: 声明 GPU 和 CPU 函数
-// void your_kernel_gpu(...);
-// void your_kernel_cpu(...);
+// TODO: 声明函数
+// void globalavgpool_cpu(/* ... */);
+// void globalavgpool_gpu(/* ... */);
 
 int main() {
-    std::cout << "=== Lesson XXX: [算子名称] ===\n\n";
+    std::cout << "=== Lesson 067: GlobalAvgPool ===\n\n";
 
-    // TODO: 实现主流程
+    // TODO: 实现测试流程
     // 1. 生成测试数据
-    // 2. CPU 基准测试
-    // 3. GPU 内存分配与数据传输
-    // 4. 启动 Kernel
-    // 5. 结果回传与比较
-    // 6. 输出 PASS/FAIL
+    // 2. CPU 基准
+    // 3. GPU 计算
+    // 4. 比较结果
 
     std::cout << "\n=== Done ===" << std::endl;
     return 0;

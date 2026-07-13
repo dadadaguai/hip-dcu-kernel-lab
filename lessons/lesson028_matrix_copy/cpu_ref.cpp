@@ -1,4 +1,3 @@
-// TODO: 实现 CPU 参考版本
-void your_kernel_cpu(...) {
-    // CPU 端实现
+void matrix_copy_cpu(const float* src, float* dst, int rows, int cols) {
+    for (int i = 0; i < rows * cols; i++) dst[i] = src[i];
 }

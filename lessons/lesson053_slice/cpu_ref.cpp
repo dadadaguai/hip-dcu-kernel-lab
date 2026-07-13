@@ -1,4 +1,5 @@
-// TODO: 实现 CPU 参考版本
-void your_kernel_cpu(...) {
-    // CPU 端实现
+// Slice: 提取子区间 [start, start+length)
+void slice_cpu(const float* src, float* dst, int start, int length) {
+    for (int i = 0; i < length; i++)
+        dst[i] = src[start + i];
 }

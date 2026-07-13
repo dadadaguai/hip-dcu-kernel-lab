@@ -1,4 +1,5 @@
-// TODO: 实现 CPU 参考版本
-void your_kernel_cpu(...) {
-    // CPU 端实现
+#include <vector>
+void prefix_sum_cpu(const float* x, float* y, int n) {
+    y[0] = x[0];
+    for (int i = 1; i < n; i++) y[i] = y[i-1] + x[i];
 }

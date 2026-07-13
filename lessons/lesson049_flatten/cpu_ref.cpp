@@ -1,4 +1,4 @@
-// TODO: 实现 CPU 参考版本
-void your_kernel_cpu(...) {
-    // CPU 端实现
+#include <cstring>
+void flatten_cpu(const float* src, float* dst, int n) {
+    memcpy(dst, src, n * sizeof(float));
 }

@@ -1,4 +1,3 @@
-// TODO: 实现 CPU 参考版本
-void your_kernel_cpu(...) {
-    // CPU 端实现
+void axpy_cpu(const float* x, float* y, float alpha, int n) {
+    for (int i = 0; i < n; i++) y[i] = alpha * x[i] + y[i];
 }

@@ -1,11 +1,10 @@
 #include <hip/hip_runtime.h>
 
-// TODO: 实现你的 HIP Kernel
-__global__ void your_kernel(...) {
-    // Kernel 实现
+// TODO: 实现 argmin kernel
+__global__ void argmin_kernel(const float* x, int* result, int n) {
+    // 找到最小值的索引
 }
 
-// TODO: 实现 Host 端调用函数
-void your_kernel_gpu(...) {
-    // 配置 grid/block 大小并启动 Kernel
+void argmin_gpu(const float* d_x, int* d_result, int n) {
+    // argmin_kernel<<<1, 256>>>(d_x, d_result, n);
 }

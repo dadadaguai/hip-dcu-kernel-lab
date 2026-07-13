@@ -1,11 +1,14 @@
 #include <hip/hip_runtime.h>
 
-// TODO: 实现你的 HIP Kernel
-__global__ void your_kernel(...) {
-    // Kernel 实现
+// TODO: 实现 matrix_add kernel
+__global__ void matrix_add_kernel(const float* a, const float* b, float* c, int rows, int cols) {
+    // int idx = blockIdx.x * blockDim.x + threadIdx.x;
+    // int total = rows * cols;
+    // if (idx < total) c[idx] = a[i] + b[i];
 }
 
-// TODO: 实现 Host 端调用函数
-void your_kernel_gpu(...) {
-    // 配置 grid/block 大小并启动 Kernel
+void matrix_add_gpu(const float* d_a, const float* d_b, float* d_c, int rows, int cols) {
+    int total = rows * cols;
+    int bs = 256, gs = (total + bs - 1) / bs;
+    // matrix_add_kernel<<<gs, bs>>>(d_a, d_b, d_c, rows, cols);
 }

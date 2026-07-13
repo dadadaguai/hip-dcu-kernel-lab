@@ -1,0 +1,21 @@
+name: Sync from GitLab
+
+on:
+  schedule:
+    - cron: '0 */6 * * *'  # 每6小时自动同步
+  workflow_dispatch:       # 支持手动触发
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Clone from GitLab
+        run: |
+          git clone https://gitlab.scnet.edu.cn/liangjd/hip-dcu-kernel-lab.git temp
+          cd temp
+          git log -1 --oneline
+      
+      - name: Push to GitHub
+        run: |
+          cd temp
+          git push https://${{ secrets.GITHUB_TOKEN }}@github.com/dadadaguai/hip-dcu-kernel-lab.git HEAD:main --force

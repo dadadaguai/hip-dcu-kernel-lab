@@ -1,42 +1,124 @@
-# Lesson 001 - Hello HIP
+# Lesson XXX - [算子名称]
 
 ## 1. 这个算子是干什么的
 
-Hello HIP 不是"算子"，而是 GPU 编程的入口程序。它的作用是验证 HIP 开发环境是否正确配置 —— 包括编译器、HIP Runtime、GPU 驱动是否就绪。在 DCU 平台上，这是确认 ROCm 环境可用的第一个检查点。
+[描述算子的功能和应用场景]
 
 ## 2. 数学定义
 
-无数学定义。这是一个纯流程验证程序。
+[给出数学公式和输入输出说明]
 
 ## 3. CPU Baseline 实现思路
 
-CPU 端输出一段验证文本，用于和 GPU 端输出对比，确认程序走通了完整流程。
+[描述 CPU 端的参考实现逻辑]
 
 ## 4. HIP Kernel 实现思路
 
-- 定义 `__global__` 函数（Kernel）
-- 使用 `hello_from_gpu<<<1, 1>>>()` 语法启动 Kernel（1 个 Block，1 个 Thread）
-- 在 Kernel 中用 `printf` 输出文本（HIP 支持 Kernel 内 printf）
-- Host 端调用 `hipDeviceSynchronize()` 等待 GPU 完成
+[描述 GPU Kernel 的实现思路和优化点]
 
 ## 5. 线程如何映射数据
 
-本节不涉及数据映射 —— 只有 1 个 Block，1 个 Thread，仅输出一段文本。
+[说明哪个线程负责处理哪些数据元素]
 
 ## 6. 测试数据与正确性验证
 
-输出内容即为验证依据。GPU 打印 "Hello from HIP Kernel!"，CPU 打印 "Hello from CPU!"，两者都出现则表示程序运行正常。
+[描述测试数据的生成方式和验证方法]
 
 ## 7. 本节涉及的 HIP 知识点
 
 | 知识点 | 说明 |
 |--------|------|
-| `__global__` | 声明 GPU Kernel 函数，从 Host 调用、在 Device 执行 |
-| `<<<blocks, threads>>>` | Kernel 启动语法（Chevron Syntax） |
-| `hipDeviceSynchronize()` | 阻塞 Host 直到 GPU 完成所有任务 |
-| `hipSetDevice()` | 选择目标 GPU 设备（仅多 GPU 环境需要） |
-| `printf` in Kernel | HIP 支持在 Kernel 内使用 printf |
+| [知识点1] | [说明] |
+| [知识点2] | [说明] |
 
 ## 8. 下一节会学什么
 
-Lesson 002（Device Info）将查询 GPU 硬件属性 —— CU 数量、Warp Size、共享内存大小、最大线程数等。了解这些参数是设计高效 Kernel 的前提。
+[预告下一节内容以及和本节的联系]
+
+---
+
+## 文件说明
+
+- `main.cpp` - 主程序入口
+- `kernel.hip` - HIP Kernel 实现
+- `cpu_ref.cpp` - CPU 参考实现
+- `answer.md` - 踩坑笔记和学习心得
+
+## 编译命令示例
+
+```bash
+hipcc -std=c++17 -O2 -I../../include -o lessonXXX_name main.cpp kernel.hip cpu_ref.cpp
+```
+# Lesson XXX - [算子名称]
+
+## 1. 这个算子是干什么的
+
+[描述算子的功能和应用场景]
+
+## 2. 数学定义
+
+[给出数学公式和输入输出说明]
+
+## 3. CPU Baseline 实现思路
+
+[描述 CPU 端的参考实现逻辑]
+
+## 4. HIP Kernel 实现思路
+
+[描述 GPU Kernel 的实现思路和优化点]
+
+## 5. 线程如何映射数据
+
+[说明哪个线程负责处理哪些数据元素]
+
+## 6. 测试数据与正确性验证
+
+[描述测试数据的生成方式和验证方法]
+
+## 7. 本节涉及的 HIP 知识点
+
+| 知识点 | 说明 |
+|--------|------|
+| [知识点1] | [说明] |
+| [知识点2] | [说明] |
+
+## 8. 下一节会学什么
+
+[预告下一节内容以及和本节的联系]
+
+---
+
+## 编译与运行
+
+### 本地编译运行
+
+```bash
+make          # 编译
+make run      # 运行
+make clean    # 清理
+```
+
+### SLURM 提交（SCNet）
+
+```bash
+make submit   # 编译并提交到计算节点
+```
+
+或者手动提交：
+
+```bash
+make          # 先在登录节点编译
+sbatch job.slurm  # 提交到计算节点
+```
+
+查看任务状态：
+
+```bash
+squeue -u $USER
+```
+
+查看输出日志：
+
+```bash
+cat slurm-*.out
+```

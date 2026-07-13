@@ -1,14 +1,22 @@
-# Lesson 001 踩坑笔记
+# Lesson XXX - 踩坑笔记 / 学习心得
 
-## 为什么 Kernel 不打印？
+## 遇到的问题
 
-1. 忘了调用 `hipDeviceSynchronize()` —— Host 线程在 GPU 还没执行完时就退出了，导致 stdout buffer 没来得及 flush。
-2. 编译时没有正确链接 HIP runtime —— 确认 CMakeLists.txt 中 `LANGUAGES CXX HIP`。
+1. [问题描述]
+   - 原因分析
+   - 解决方案
 
-## 为什么 `<<<...>>>` 语法报错？
+## 优化尝试
 
-确认文件扩展名为 `.hip`（而不是 `.cpp`）。CMake 会根据文件扩展名选择编译器 —— `.hip` 文件由 `hipcc` 编译。
+1. [优化方法]
+   - 效果对比
+   - 结论
 
-## 为什么 ROCm 环境下编译失败？
+## 关键收获
 
-确保 `hipcc` 在 PATH 中（`/opt/rocm/bin/hipcc`）。如果找不到 HIP package，CMake 报错 `FindHIP.cmake` not found，需要设置 `-DCMAKE_PREFIX_PATH=/opt/rocm`。
+- [收获1]
+- [收获2]
+
+## 参考资料
+
+- [相关链接或文档]

@@ -1,12 +1,11 @@
 #include <hip/hip_runtime.h>
-#include <iostream>
 
-__global__ void hello_kernel() {
-    printf("Hello from HIP Kernel! (threadId=%d, blockId=%d)\n",
-           threadIdx.x, blockIdx.x);
+// TODO: 实现你的 HIP Kernel
+__global__ void your_kernel(...) {
+    // Kernel 实现
 }
 
-void hello_from_gpu() {
-    hello_kernel<<<1, 1>>>();
-    hipDeviceSynchronize();
+// TODO: 实现 Host 端调用函数
+void your_kernel_gpu(...) {
+    // 配置 grid/block 大小并启动 Kernel
 }

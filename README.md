@@ -1,62 +1,113 @@
-# HIP/DCU Kernel Lab
+# HIP/DCU Kernel 练习
 
-面向 AMD DCU（ROCm/HIP）平台的 GPU 并行编程学习仓库。
-
-**目标：成为会写 DCU Kernel 的人。**
-
-本仓库是一套系统化的 HIP Kernel 学习教材与可运行代码库，覆盖从 Vector 算子到 Transformer 算子的完整路线。每个 Lesson 既是可编译运行的代码，也是一篇自包含的学习材料。
+专注 HIP Kernel 编写的练习项目。
 
 ## 项目结构
 
 ```
-hip-dcu-kernel-lab/
-├── CMakeLists.txt                  # 总工程 CMake
-├── README.md                       # 本文件
-├── docs/                           # 学习文档
-├── include/                        # 公共头文件（所有 Lesson 共享）
-│   ├── common.h                    # 通用宏 / 函数
-│   ├── timer.h                     # CPU Timer + GPU Event Timer
-│   ├── check.h                     # HIP 错误检查宏
-│   ├── random.h                    # 随机数据生成
-│   ├── compare.h                   # CPU/GPU 结果比较
-│   └── tensor.h                    # 轻量级 Tensor 结构
-├── scripts/
-│   ├── build.sh                    # 编译（单 Lesson 或全部）
-│   ├── run.sh                      # 运行
-│   └── clean.sh                    # 清理
-├── data/                           # 测试数据 / benchmark 数据
-├── lessons/                        # 所有 Lesson
-│   ├── lesson001_hello_hip/
-│   ├── lesson002_device_info/
-│   ├── lesson003_vector_copy/
-│   └── ...
-├── benchmark/                      # 性能 benchmark
-├── test/                           # 单元测试
-└── build/                          # 编译输出（.gitignore）
+lessons/                        # 所有练习
+├── _template/                  # 新练习模板
+├── lesson001_hello_hip/
+├── lesson002_device_info/
+├── lesson003_vector_copy/
+├── lesson004_vector_add/
+├── lesson005_vector_sub/
+├── lesson006_vector_mul/
+├── lesson007_vector_div/
+├── lesson008_scale/
+├── lesson009_axpy/
+├── lesson010_square/
+├── lesson011_abs/
+├── lesson012_clamp/
+├── lesson013_exp/
+├── lesson014_log/
+├── lesson015_sqrt/
+├── lesson016_sin/
+├── lesson017_cos/
+├── lesson018_relu/
+├── lesson019_relu6/
+├── lesson020_leakyrelu/
+├── lesson021_sigmoid/
+├── lesson022_tanh/
+├── lesson023_softplus/
+├── lesson024_hardsigmoid/
+├── lesson025_hardswish/
+├── lesson026_swish/
+├── lesson027_mish/
+├── lesson028_matrix_copy/
+├── lesson029_matrix_add/
+├── lesson030_matrix_sub/
+├── lesson031_matrix_mul_elementwise/
+├── lesson032_transpose/
+├── lesson033_rotate90/
+├── lesson034_flip_horizontal/
+├── lesson035_flip_vertical/
+├── lesson036_padding/
+├── lesson037_crop/
+├── lesson038_sum/
+├── lesson039_mean/
+├── lesson040_max/
+├── lesson041_min/
+├── lesson042_variance/
+├── lesson043_l2norm/
+├── lesson044_argmax/
+├── lesson045_argmin/
+├── lesson046_histogram/
+├── lesson047_prefix_sum/
+├── lesson048_reshape/
+├── lesson049_flatten/
+├── lesson050_broadcast/
+├── lesson051_concat/
+├── lesson052_split/
+├── lesson053_slice/
+├── lesson054_gather/
+├── lesson055_scatter/
+├── lesson056_permute/
+├── lesson057_expand/
+├── lesson058_dot/
+├── lesson059_outer_product/
+├── lesson060_gemv/
+├── lesson061_small_gemm/
+├── lesson062_general_gemm/
+├── lesson063_batched_gemm/
+├── lesson064_biasadd/
+├── lesson065_maxpool/
+├── lesson066_avgpool/
+├── lesson067_globalavgpool/
+├── lesson068_conv1d/
+├── lesson069_conv2d_baseline/
+├── lesson070_depthwiseconv/
+├── lesson071_groupconv/
+├── lesson072_batchnorm/
+├── lesson073_layernorm/
+├── lesson074_groupnorm/
+├── lesson075_embedding/
+├── lesson076_rope/
+├── lesson077_rmsnorm/
+├── lesson078_softmax/
+├── lesson079_attention_score/
+├── lesson080_attention_output/
+├── lesson081_self_attention/
+└── lesson082_mlp/
 ```
 
-## 快速开始
+## 使用方法
 
-### 环境要求
+1. 复制 `_template` 创建新的练习
+2. 编写你的 kernel 代码
+3. 使用 hipcc 手动编译和运行
 
-- AMD ROCm 5.x+ / HIP SDK
-- CMake >= 3.21
-- C++17 编译器
-
-### 编译并运行
+例如：
 
 ```bash
-# 编译全部 Lesson
-./scripts/build.sh
+# 复制模板
+cp -r lessons/_template lessons/lessonXXX_your_kernel_name
 
-# 编译单个 Lesson
-./scripts/build.sh lesson001_hello_hip
+# 编写代码后，手动编译
+hipcc -o lessonXXX_your_kernel_name main.cpp kernel.hip
 
-# 运行单个 Lesson
-./scripts/run.sh lesson001_hello_hip
-
-# 清理编译产物
-./scripts/clean.sh
+# 运行
+./lessonXXX_your_kernel_name
 ```
 
 ## 学习路线
@@ -187,34 +238,3 @@ hip-dcu-kernel-lab/
 | 080 | Attention Output | 计算 P * V |
 | 081 | Self Attention | 完整自注意力 |
 | 082 | MLP | Transformer 前馈网络 |
-
-## 每个 Lesson 的结构
-
-```
-lessonXXX_name/
-├── README.md          # 8 节学习材料
-├── CMakeLists.txt     # 编译配置
-├── main.cpp           # 主流程（生成数据 -> CPU -> GPU -> 比较 -> PASS）
-├── kernel.hip         # HIP Kernel 实现
-├── cpu_ref.cpp        # CPU 参考实现
-└── answer.md          # 踩坑笔记 / 学习心得
-```
-
-每篇 README.md 包含：
-1. 这个算子是干什么的（应用场景）
-2. 数学定义（公式和输入输出）
-3. CPU Baseline 实现思路
-4. HIP Kernel 实现思路
-5. 线程如何映射数据（哪个线程负责哪个元素）
-6. 测试数据与正确性验证
-7. 本节涉及的 HIP 知识点
-8. 下一节会学什么，以及这个算子和下一节的联系
-
-## 备注
-
-本项目既可当作 HIP/DCU 学习材料，也可作为：
-- MIOpen 源码阅读配套仓库
-- 算子优化参考实现
-- AI 编译器学习素材
-- ONNX 算子实现参考
-- 面试作品

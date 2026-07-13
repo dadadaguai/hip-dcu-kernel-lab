@@ -1,7 +1,4 @@
-#include <cstring>
-
-void vector_copy_cpu(const float* src, float* dst, int n) {
-    for (int i = 0; i < n; ++i) {
-        dst[i] = src[i];
-    }
+// TODO: 实现 CPU 参考版本
+void your_kernel_cpu(...) {
+    // CPU 端实现
 }

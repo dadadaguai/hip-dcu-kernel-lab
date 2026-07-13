@@ -1,44 +1,124 @@
-# Lesson 002 - Device Info
+# Lesson XXX - [算子名称]
 
 ## 1. 这个算子是干什么的
 
-Device Info 不是算子，而是 GPU 硬件属性查询程序。它列出当前 DCU 设备的关键硬件参数：计算单元（CU）数量、Warp Size、共享内存大小、最大线程数等。这些参数决定了一个 Kernel 应该如何组织线程和内存才能达到最高效率。
+[描述算子的功能和应用场景]
 
 ## 2. 数学定义
 
-无数学定义。
+[给出数学公式和输入输出说明]
 
 ## 3. CPU Baseline 实现思路
 
-无 CPU 对应实现。本节直接通过 HIP Runtime API 查询设备属性并打印。
+[描述 CPU 端的参考实现逻辑]
 
 ## 4. HIP Kernel 实现思路
 
-本节不涉及 Kernel。全部使用 HIP Runtime API 完成：
-
-- `hipGetDeviceCount()` —— 获取可用设备数量
-- `hipGetDeviceProperties()` —— 获取指定设备的属性结构体
-- `hipSetDevice()` —— 选择当前设备
-- 解析 `hipDeviceProp_t` 结构体中的各字段
+[描述 GPU Kernel 的实现思路和优化点]
 
 ## 5. 线程如何映射数据
 
-本节不涉及线程映射。
+[说明哪个线程负责处理哪些数据元素]
 
 ## 6. 测试数据与正确性验证
 
-输出设备属性表，确认设备数量 >= 1 且所有字段均可成功读取。若设备数量为 0 则程序报错退出 —— 说明 HIP Runtime 未正确初始化或无可用 GPU。
+[描述测试数据的生成方式和验证方法]
 
 ## 7. 本节涉及的 HIP 知识点
 
 | 知识点 | 说明 |
 |--------|------|
-| `hipGetDeviceCount()` | 查询可用 GPU 数量 |
-| `hipGetDeviceProperties()` | 获取 `hipDeviceProp_t` 结构体 |
-| `hipDeviceProp_t` | 设备属性结构体（含几十个字段） |
-| `hipSetDevice()` | 选择目标设备 |
-| CU / Warp Size / Shared Memory | GPU 硬件核心概念 |
+| [知识点1] | [说明] |
+| [知识点2] | [说明] |
 
 ## 8. 下一节会学什么
 
-Lesson 003（Vector Copy）将学习如何分配 Device 内存、启动多线程 Kernel、以及如何将数据从 Host 拷贝到 Device 再拷贝回来。这是 GPU 编程的核心数据流：Host -> Device -> Kernel -> Host。
+[预告下一节内容以及和本节的联系]
+
+---
+
+## 文件说明
+
+- `main.cpp` - 主程序入口
+- `kernel.hip` - HIP Kernel 实现
+- `cpu_ref.cpp` - CPU 参考实现
+- `answer.md` - 踩坑笔记和学习心得
+
+## 编译命令示例
+
+```bash
+hipcc -std=c++17 -O2 -I../../include -o lessonXXX_name main.cpp kernel.hip cpu_ref.cpp
+```
+# Lesson XXX - [算子名称]
+
+## 1. 这个算子是干什么的
+
+[描述算子的功能和应用场景]
+
+## 2. 数学定义
+
+[给出数学公式和输入输出说明]
+
+## 3. CPU Baseline 实现思路
+
+[描述 CPU 端的参考实现逻辑]
+
+## 4. HIP Kernel 实现思路
+
+[描述 GPU Kernel 的实现思路和优化点]
+
+## 5. 线程如何映射数据
+
+[说明哪个线程负责处理哪些数据元素]
+
+## 6. 测试数据与正确性验证
+
+[描述测试数据的生成方式和验证方法]
+
+## 7. 本节涉及的 HIP 知识点
+
+| 知识点 | 说明 |
+|--------|------|
+| [知识点1] | [说明] |
+| [知识点2] | [说明] |
+
+## 8. 下一节会学什么
+
+[预告下一节内容以及和本节的联系]
+
+---
+
+## 编译与运行
+
+### 本地编译运行
+
+```bash
+make          # 编译
+make run      # 运行
+make clean    # 清理
+```
+
+### SLURM 提交（SCNet）
+
+```bash
+make submit   # 编译并提交到计算节点
+```
+
+或者手动提交：
+
+```bash
+make          # 先在登录节点编译
+sbatch job.slurm  # 提交到计算节点
+```
+
+查看任务状态：
+
+```bash
+squeue -u $USER
+```
+
+查看输出日志：
+
+```bash
+cat slurm-*.out
+```

@@ -1,124 +1,17 @@
-# Lesson XXX - [算子名称]
+# 问题
+## 问题一
+=== Lesson 006: Vector Mul ===
 
-## 1. 这个算子是干什么的
+0: cpu 33.9338 gpu 0
 
-[描述算子的功能和应用场景]
-
-## 2. 数学定义
-
-[给出数学公式和输入输出说明]
-
-## 3. CPU Baseline 实现思路
-
-[描述 CPU 端的参考实现逻辑]
-
-## 4. HIP Kernel 实现思路
-
-[描述 GPU Kernel 的实现思路和优化点]
-
-## 5. 线程如何映射数据
-
-[说明哪个线程负责处理哪些数据元素]
-
-## 6. 测试数据与正确性验证
-
-[描述测试数据的生成方式和验证方法]
-
-## 7. 本节涉及的 HIP 知识点
-
-| 知识点 | 说明 |
-|--------|------|
-| [知识点1] | [说明] |
-| [知识点2] | [说明] |
-
-## 8. 下一节会学什么
-
-[预告下一节内容以及和本节的联系]
-
----
-
-## 文件说明
-
-- `main.cpp` - 主程序入口
-- `kernel.hip` - HIP Kernel 实现
-- `cpu_ref.cpp` - CPU 参考实现
-- `answer.md` - 踩坑笔记和学习心得
-
-## 编译命令示例
-
-```bash
-hipcc -std=c++17 -O2 -I../../include -o lessonXXX_name main.cpp kernel.hip cpu_ref.cpp
-```
-# Lesson XXX - [算子名称]
-
-## 1. 这个算子是干什么的
-
-[描述算子的功能和应用场景]
-
-## 2. 数学定义
-
-[给出数学公式和输入输出说明]
-
-## 3. CPU Baseline 实现思路
-
-[描述 CPU 端的参考实现逻辑]
-
-## 4. HIP Kernel 实现思路
-
-[描述 GPU Kernel 的实现思路和优化点]
-
-## 5. 线程如何映射数据
-
-[说明哪个线程负责处理哪些数据元素]
-
-## 6. 测试数据与正确性验证
-
-[描述测试数据的生成方式和验证方法]
-
-## 7. 本节涉及的 HIP 知识点
-
-| 知识点 | 说明 |
-|--------|------|
-| [知识点1] | [说明] |
-| [知识点2] | [说明] |
-
-## 8. 下一节会学什么
-
-[预告下一节内容以及和本节的联系]
-
----
-
-## 编译与运行
-
-### 本地编译运行
-
-```bash
-make          # 编译
-make run      # 运行
-make clean    # 清理
-```
-
-### SLURM 提交（SCNet）
-
-```bash
-make submit   # 编译并提交到计算节点
-```
-
-或者手动提交：
-
-```bash
-make          # 先在登录节点编译
-sbatch job.slurm  # 提交到计算节点
-```
-
-查看任务状态：
-
-```bash
-squeue -u $USER
-```
-
-查看输出日志：
-
-```bash
-cat slurm-*.out
-```
+=== FAIL ===
+已解决：
+void vector_mul_gpu(const float* d_a, const float* d_b, float* d_c, int n) {
+    // 每个Block 256个线程
+    dim3 blockSize(256, 1); // 还是先要定义线程数，然后在定义block数也就是gridSize
+    // 计算Grid大小
+    dim3 gridSize((n + 255) / 256, 1);
+    hipLaunchKernelGGL(vector_mul_kernel, blockSize, gridSize, 0, 0, d_a, d_b, d_c, n);
+}
+问题在于hipLaunchKernelGGL(vector_mul_kernel, blockSize, gridSize, 0, 0, d_a, d_b, d_c, n);中的顺序写反了
+应该先是gridSize，再写blockSize。

@@ -37,7 +37,10 @@ int main() {
 
     bool pass = true;
     for (int i = 0; i < N; i++) {
-        if (std::abs(h_c_cpu[i] - h_c_gpu[i]) > 1e-4f) { pass = false; break; }
+        if (std::abs(h_c_cpu[i] - h_c_gpu[i]) > 1e-4f) { 
+            std::cout << i << ": cpu " << h_c_cpu[i] << " gpu " << h_c_gpu[i] << std::endl;
+            pass = false; break; 
+        }
     }
     std::cout << "\n=== " << (pass ? "PASS" : "FAIL") << " ===" << std::endl;
     return pass ? 0 : 1;
